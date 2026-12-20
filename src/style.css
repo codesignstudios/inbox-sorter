@@ -1,0 +1,72 @@
+:root{color-scheme:light dark;--ink:light-dark(#142d3b,#edf6fb);--paper:light-dark(#f5f8fa,#101d25);--edge:light-dark(#cddbe2,#415765);--accent:light-dark(#066751,#7ddbbd)}
+body{background:var(--paper);color:var(--ink);font:15px/1.5 system-ui;margin:0}
+main{max-width:1300px;margin:32px auto;padding:0 4%}
+header,.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:16px 0}
+header{justify-content:space-between;border-bottom:2px solid var(--ink)}
+strong,header span,summary,#status{color:var(--accent);font-weight:600}
+strong,th{font-size:12px;letter-spacing:.08em}
+h1{font-size:36px;letter-spacing:-1px;margin:0 0 12px}
+h2{font-size:21px;margin:0 auto 0 0}
+button,input,select{font:inherit;background:Canvas;color:var(--ink);border:1px solid var(--edge);border-radius:7px;padding:8px;max-width:100%}
+button,select,summary{cursor:pointer}
+button{padding:8px 15px;font-weight:600}
+#review,#scan,#apply{background:#066751;color:white;border-color:#066751}
+button:disabled{opacity:.48;cursor:default}
+button:enabled:hover{outline:2px solid var(--accent)}
+input[type=checkbox]{width:17px;height:17px;accent-color:#06735c;vertical-align:middle}
+details{padding:12px 0;border-block:1px solid var(--edge)}
+#senders{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:6px;margin-top:10px}
+#senders button{text-align:left;overflow-wrap:anywhere;font-weight:400}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;background:Canvas}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--edge)}
+td:nth-child(2),td:nth-child(3),td:nth-child(4){overflow-wrap:anywhere;min-width:140px;max-width:340px}
+td:nth-child(5),td:last-child{white-space:nowrap}
+td select{font-size:14px}
+tr:has(input:checked){background:light-dark(#e0f4ed,#193f36)}
+dialog{max-width:min(440px,80vw);color:var(--ink);padding:26px;border:1px solid var(--edge);border-radius:14px}
+dialog::backdrop{background:#09192699}
+#status{overflow-wrap:anywhere}
+
+#paths{white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto}
+td select,#bulk{max-width:320px}
+
+dialog{max-height:80vh;overflow:auto} #status{max-height:9em;overflow:auto}
+
+td small{display:block;min-width:130px;opacity:.8;line-height:1.35}
+
+.aiPanel{background:Canvas;border:1px solid var(--edge);border-left:4px solid var(--accent);border-radius:12px;padding:18px}
+.aiPanel p{margin:8px 0;font-size:14px}
+#runAI{background:#066751;color:white}
+#aiStatus{color:var(--accent)}
+
+#recovery{position:sticky;top:0;background:var(--paper);z-index:2;padding:3px 0}
+#recovery .bar{margin:6px 0}
+#meter{display:block;width:100%;height:18px;accent-color:var(--accent)}
+#tally{font-size:16px;letter-spacing:0}
+#detail{font-size:14px}
+#resume,#pause{background:#066751;color:white}
+#cancelAI{border-color:#b34843}
+#aiStatus{flex:1;min-width:170px}
+fieldset{border:none;padding:0;margin:0;min-width:0}
+legend{font-weight:700;font-size:22px}
+main{max-width:1080px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:18px 0}
+.cards div{background:Canvas;border:1px solid var(--edge);border-top:4px solid #13775c;border-radius:9px;padding:14px;font-size:14px}
+.cards div:nth-child(2){border-top-color:#af5e00}
+.cards div:nth-child(3){border-top-color:#64748b}
+.cards div:nth-child(4){border-top-color:#a83251}
+.cards b{display:block;font-size:16px;margin-bottom:6px}
+textarea{box-sizing:border-box;width:100%;font:14px/1.45 monospace;padding:12px}
+[hidden]{display:none!important}
+#status{flex:1}
+#days,#threads{width:85px}
+#account{max-width:min(400px,75vw)}
+#tracking{position:sticky;top:0;background:var(--paper);z-index:3;padding:4px 0}
+#tracking .bar{margin:6px 0}
+#live{padding:12px 16px;border:1px solid var(--edge);border-radius:12px;background:Canvas;font-variant-numeric:tabular-nums}
+#live .bar{justify-content:space-between;font-size:18px}
+#work{display:block;width:100%;height:20px;accent-color:var(--accent);margin:10px 0}
+#metrics,#activity{font-size:14px;overflow-wrap:anywhere}
+#metrics{opacity:.84}
+#recovery{position:static}

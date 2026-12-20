@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Inbox Sorter",
+  "version": "3.1.0",
+  "description": "Preview and apply four cleanup tags. All moves and deletions stay manual.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "inbox-sorter@local.invalid",
+      "strict_min_version": "147.0"
+    }
+  },
+  "permissions": [
+    "accountsRead",
+    "messagesRead",
+    "messagesTags",
+    "messagesTagsList",
+    "messagesUpdate"
+  ],
+  "action": {
+    "default_title": "Inbox Sorter"
+  },
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "host_permissions": [
+    "http://127.0.0.1/*"
+  ]
+}

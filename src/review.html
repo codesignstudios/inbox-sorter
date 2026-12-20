@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inbox Sorter</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="progress.js"></script>
+<script defer src="checkpoints.js"></script>
+<script defer src="config.js"></script>
+<script defer src="review.js"></script>
+<script defer src="local.js"></script>
+</head>
+<body>
+<main>
+<header><div><strong>THUNDERBIRD &nbsp; / &nbsp; MAIL CLEANUP</strong><h1>Inbox Sorter</h1></div><span>Local processing · 3.1</span></header>
+<section id="settings">
+<fieldset id="configPanel" disabled>
+<legend>Cleanup settings</legend>
+<p>Start with the defaults or adjust them below. Scanning only previews recommendations. For Local Folders without an inbox or archives, the default includes all eligible folders. You decide when to apply tags. Only you move or delete mail.</p>
+<div class="bar">
+<label>Mailbox <select id="account"></select></label>
+<label>Scan <select id="scope"><option value="both">Inbox + Archives</option><option value="inbox">Inbox only</option><option value="archives">Archives only</option><option value="all">All eligible folders</option></select></label>
+</div>
+<div class="cards"><div><b>Must keep</b>Important records, conversations, stars and personal tags</div><div><b>Review before deletion</b>Read these before deciding</div><div><b>Unknown</b>Leave in place when evidence is weak</div><div><b>Safe to delete</b>Low-risk suggestion only. Mistakes are possible.</div></div>
+<div class="bar"><label><input id="allowSafe" type="checkbox"> Allow Safe to delete suggestions</label><label>Minimum age in days <input type="number" min="90" max="36500" id="days"></label></div>
+<p>Only read promotions with a mailing-list header, an eligible sender, no thread markers and no attachments qualify. Other offers go to Review. Rules use English phrases by default.</p>
+<details><summary>Optional local AI · runs only on request</summary><p>Ollama can refine Unknown messages after scanning. It cannot suggest Safe to delete. It receives sender and subject on this computer.</p>
+<div class="bar"><label>Local model <input id="model"></label><label>CPU threads <input id="threads" type="number" min="1" max="16"></label>
+<label>Batch <select id="batch"><option value="10">10 messages</option><option value="50">50 messages</option><option value="200">200 messages</option><option value="99999999">All eligible</option></select></label>
+<label><input type="checkbox" id="excerpt"> Include up to 1,000 characters of message text</label>
+<label>Rest between messages <select id="restMs"><option value="2000">2 seconds</option><option value="5000">5 seconds</option><option value="10000">10 seconds</option><option value="500">0.5 seconds</option></select></label>
+</div>
+<label>Instructions<textarea id="prompt" rows="6"></textarea></label></details>
+<details><summary>Rules and configuration files · <span id="profileName"></span></summary>
+<p>Settings apply across mailboxes in this Thunderbird profile. Export a backup before importing. Use the original rules to resume a saved batch. External edits require reimporting.</p>
+<div class="bar"><button id="exportConfig">Export JSON</button><label>Import JSON <input id="importConfig" type="file" accept=".json"></label><button id="defaults">Restore defaults</button></div>
+<p>Keep takes priority. Other rules run in file order and the first match wins. Conditions in a rule must all pass. Use senderAny for an address, @domain or mailbox@. Subject phrases match whole words. The Safe checks always apply.</p>
+<textarea aria-label="Rules" id="editor" rows="12"></textarea></details>
+<div class="bar"><button id="scan">Save &amp; scan mail</button><button id="save">Save settings</button></div>
+</fieldset></section>
+<section id="tracking">
+<div id="live" hidden>
+<div class="bar"><b id="stage"></b><b id="done"></b></div>
+<progress id="work"></progress>
+<div id="activity"></div><div id="metrics"></div>
+</div>
+<div class="bar"><span role="status" id="status">Loading settings…</span><button hidden id="stop">Stop</button></div>
+<aside id="recovery">
+<div id="progressPanel" hidden>
+<div class="bar"><strong id="tally"></strong><span id="detail"></span></div>
+<progress id="meter" aria-label="Saved classifications" value="0" max="1"></progress>
+</div>
+<div class="bar"><b id="aiStatus" role="status"></b>
+<button id="pause" hidden>Pause &amp; save</button>
+<button id="cancelAI" hidden>Cancel &amp; keep progress</button>
+<button id="resume" hidden>Resume</button>
+<button id="endBatch" hidden>Close queue</button></div>
+</aside></section>
+
+<section id="results" hidden>
+<div class="bar"><button id="back">Settings / rescan</button><button id="export">Export preview CSV</button></div>
+<h2 id="total"></h2><div class="cards" id="summary"></div>
+<section class="aiPanel"><b id="aiLabel"></b>
+<div class="bar"><button id="testAI">Test Ollama</button><button id="runAI">Classify filtered unknowns</button><label><input type="checkbox" id="aiOnly"> AI results only</label></div>
+<p>Esc pauses. Pause and Cancel keep saved results. After restarting, scan the same mailbox with the same settings, then resume. Close queue keeps results and releases pending messages.</p></section>
+<div class="bar"><label>Tag <select id="category"></select></label><label>Filter <input type="search" id="search" placeholder="Sender, folder or subject"></label>
+<button id="choose">Select all matches</button><button id="clear">Clear selection</button><button id="review">Preview tags</button></div>
+<p id="count"></p><div class="scroll"><table><thead><tr><th><input type="checkbox" id="pageCheck" aria-label="Select this page"></th><th>Sender / Folder</th><th>Subject / Date</th><th>Suggested tag</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="bar"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div>
+</section>
+<dialog id="confirm"><h2>Apply cleanup tags?</h2><p id="source"></p><ul id="plan"></ul>
+<p>Includes selected messages across filters. This creates missing cleanup tags and replaces previous Inbox Sorter tags on selected messages. Other tags stay in place. Nothing is moved or deleted.</p>
+<div class="bar"><button id="cancel">Back</button><button id="apply">Apply tags</button></div></dialog>
+</main></body></html>
